@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Trinity Cycle",
-  "version": "1.0.0",
-  "description": "Claude、ChatGPT、Gemini間の自動送受信システム",
+  "version": "1.0.2",
+  "description": "Auto message transfer between Claude, ChatGPT, and Gemini",
   "permissions": [
+    "storage",
     "activeTab",
     "scripting",
-    "storage"
+    "tabs"
   ],
   "host_permissions": [
     "https://claude.ai/*",
@@ -21,17 +22,23 @@
     {
       "matches": ["https://claude.ai/*"],
       "js": ["claude-content.js"],
-      "run_at": "document_idle"
+      "run_at": "document_idle",
+      "all_frames": false
     },
     {
-      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
       "js": ["chatgpt-content.js"],
-      "run_at": "document_idle"
+      "run_at": "document_idle",
+      "all_frames": false
     },
     {
       "matches": ["https://gemini.google.com/*"],
       "js": ["gemini-content.js"],
-      "run_at": "document_idle"
+      "run_at": "document_idle",
+      "all_frames": false
     }
   ],
   "action": {
@@ -39,12 +46,11 @@
     "default_title": "Trinity Cycle"
   },
   "commands": {
-    "trinity-cycle": {
+    "trigger-trinity": {
       "suggested_key": {
-        "default": "Alt+Shift+T",
-        "mac": "Alt+Shift+T"
+        "default": "Alt+Shift+T"
       },
-      "description": "Trinity Cycle実行"
+      "description": "Start Trinity Cycle"
     }
   }
 }
