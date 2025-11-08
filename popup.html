@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trinity Cycle</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔄 Trinity Cycle</h1>
+      <p class="subtitle">AI間自動送受信システム</p>
+    </header>
+
+    <div class="status-section">
+      <h2>ステータス</h2>
+      <div class="status-display">
+        <span class="status-indicator" id="statusIndicator"></span>
+        <span class="status-text" id="statusText">準備完了</span>
+      </div>
+    </div>
+
+    <div class="platforms-section">
+      <h2>対応プラットフォーム</h2>
+      <div class="platforms-grid">
+        <div class="platform-card">
+          <div class="platform-icon claude">C</div>
+          <div class="platform-name">Claude</div>
+        </div>
+        <div class="platform-arrow">→</div>
+        <div class="platform-card">
+          <div class="platform-icon chatgpt">G</div>
+          <div class="platform-name">ChatGPT</div>
+        </div>
+        <div class="platform-arrow">→</div>
+        <div class="platform-card">
+          <div class="platform-icon gemini">G</div>
+          <div class="platform-name">Gemini</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-section">
+      <h2>操作</h2>
+      <button id="startCycle" class="btn btn-primary">
+        <span class="btn-icon">▶</span>
+        Trinity Cycle 開始
+      </button>
+      <div class="shortcut-info">
+        ショートカット: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h2>使い方</h2>
+      <ol class="instructions">
+        <li>Claude、ChatGPT、Geminiのいずれかのページを開く</li>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> を押すか、「Trinity Cycle 開始」ボタンをクリック</li>
+        <li>最新のAI応答が自動的に次のプラットフォームに転送されます</li>
+        <li>署名付きメッセージフォーマットで転送されます</li>
+      </ol>
+    </div>
+
+    <div class="last-transfer-section">
+      <h2>最終転送情報</h2>
+      <div id="lastTransfer" class="last-transfer-info">
+        まだ転送がありません
+      </div>
+    </div>
+
+    <footer>
+      <p class="version">Version 1.0.0</p>
+      <p class="copyright">Trinity Cycle Extension</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
